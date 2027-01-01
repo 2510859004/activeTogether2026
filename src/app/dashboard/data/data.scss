@@ -1,0 +1,77 @@
+.grid-wrapper {
+  display: grid;
+  // Splits the width into 12 equal columns (1fr = one equal share of the available space).
+  grid-template-columns: repeat(12, 1fr);
+  padding: 1rem;
+}
+
+// Mobile: use the full width of all 12 columns.
+.grid-content {
+  grid-column: 1 / span 12;
+}
+
+.grid-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid #dcdcdc;
+}
+
+.grid-row:nth-child(even) {
+  background-color: #ffffff;
+}
+
+.grid-row:nth-child(odd) {
+  background-color: #f3eefc;
+}
+
+.grid-row.grid-header {
+  display: none;
+  font-size: 1rem;
+  background-color: #6b4c9a;
+  color: #ffffff;
+}
+
+.mobile-label {
+  font-weight: 600;
+}
+
+.dates-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+// Desktop
+@media (min-width: 768px) {
+  // use 10 columns and center the content within the 12-column grid.
+  .grid-content {
+    grid-column: 2 / span 10;
+  }
+
+  // Hide mobile field labels on desktop because the header row is visible.
+  .mobile-label {
+    display: none;
+  }
+
+  // fixed row height with vertically centered content.
+  .grid-row {
+    height: 100px;
+    align-items: center;
+  }
+
+  .grid-row.grid-header {
+    display: grid;
+    height: 50px;
+  }
+
+  .courses-grid .grid-row {
+    // Give the address and dates columns more space so long entries stay readable.
+    grid-template-columns: 1fr 1fr 1.5fr 1fr 1fr 2.5fr;
+  }
+
+  .registrations-grid .grid-row {
+    grid-template-columns: repeat(3, 1fr);
+    height: 50px;
+  }
+}

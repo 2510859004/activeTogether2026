@@ -1,49 +1,72 @@
-<table>
-  <tr>
-    <th>Kurs</th>
-    <th>Veranstaltungsort</th>
-    <th>Adresse des Veranstaltungsortes</th>
-    <th>Öffentlich erreichbar?</th>
-    <th>Kursleiter</th>
-    <th>Alle Termine</th>
-  </tr>
-  @for (course of store.courses(); track $index) {
-    <tr>
-      <td>{{ course.name }}</td>
-      <td>{{ course.eventLocation.name }}</td>
-      <td>{{ course.eventLocation.address }}</td>
-      <td>{{ course.eventLocation.venueByPublicTansport == true ? 'Ja' : 'Nein' }}</td>
-      <td>{{ course.instructor }}</td>
-      <td>
-        <ul>
-          @for (date of course.dates; track $index) {
-            <li>
-              <span>{{ date.begin | date: "MMM dd, yyyy 'um' hh:mm a" }}</span> -
-              <span>{{ date.end | date: "MMM dd, yyyy 'um' hh:mm a" }}</span>
-            </li>
-          }
-        </ul>
-      </td>
-    </tr>
-  }
-</table>
+<div class="grid-wrapper">
+  <div class="grid-content">
+    <h1>Alle Kurse</h1>
 
-<h1>Alle Anmeldungen</h1>
-<table>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Geburtsdatum</th>
-      <th>Kurs</th>
-    </tr>
-  </thead>
-  <tbody>
-    @for(registration of store.registrations(); track $index) {
-    <tr>
-      <td>{{ registration.name }}</td>
-      <td>{{ registration.birthdate }}</td>
-      <td>{{ registration.course?.name }}</td>
-    </tr>
-    }
-  </tbody>
-</table>
+    <div class="courses-grid">
+      <div class="grid-row grid-header">
+        <div>Kurs</div>
+        <div>Veranstaltungsort</div>
+        <div>Adresse des Veranstaltungsortes</div>
+        <div>Öffentlich erreichbar?</div>
+        <div>Kursleiter</div>
+        <div>Alle Termine</div>
+      </div>
+
+      @for (course of store.courses(); track course.id) {
+        <div class="grid-row">
+          <div>
+            <span class="mobile-label">Kurs: </span>{{ course.name }}
+          </div>
+          <div>
+            <span class="mobile-label">Veranstaltungsort: </span>{{ course.eventLocation.name }}
+          </div>
+          <div>
+            <span class="mobile-label">Adresse: </span>{{ course.eventLocation.address }}
+          </div>
+          <div>
+            <span class="mobile-label">Öffentlich erreichbar: </span>
+            {{ course.eventLocation.venueByPublicTansport == true ? 'Ja' : 'Nein' }}
+          </div>
+          <div>
+            <span class="mobile-label">Kursleiter: </span>{{ course.instructor }}
+          </div>
+          <div>
+            <span class="mobile-label">Alle Termine:</span>
+            <ul class="dates-list">
+              @for (date of course.dates; track $index) {
+                <li>
+                  <span>{{ date.begin | date: "MMM dd, yyyy 'um' hh:mm a" }}</span> -
+                  <span>{{ date.end | date: "MMM dd, yyyy 'um' hh:mm a" }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+    </div>
+
+    <h1>Alle Anmeldungen</h1>
+
+    <div class="registrations-grid">
+      <div class="grid-row grid-header">
+        <div>Name</div>
+        <div>Geburtsdatum</div>
+        <div>Kurs</div>
+      </div>
+
+      @for (registration of store.registrations(); track registration.id) {
+        <div class="grid-row">
+          <div>
+            <span class="mobile-label">Name: </span>{{ registration.name }}
+          </div>
+          <div>
+            <span class="mobile-label">Geburtsdatum: </span>{{ registration.birthdate }}
+          </div>
+          <div>
+            <span class="mobile-label">Kurs: </span>{{ registration.course?.name }}
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
